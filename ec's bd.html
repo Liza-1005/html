@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday!</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffe6f2, #fde3ff, #fff0f5);
+        text-align: center;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        font-size: 60px;
+        color: #d33fa0;
+        margin-top: 30px;
+        text-shadow: 2px 2px white;
+    }
+
+    h2 {
+        color: #c44cab;
+        font-size: 26px;
+    }
+
+    .cake {
+        font-size: 140px;
+        margin: 15px 0;
+        animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-22px); }
+        100% { transform: translateY(0); }
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        color: #ff6eb4;
+        font-size: 22px;
+        animation: floatUp 4s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+
+    /* Photo */
+    .photo {
+        margin-top: 20px;
+    }
+
+    .photo img {
+        width: 230px;
+        height: 230px;
+        border-radius: 20px;
+        box-shadow: 0 0 12px #ffb3e0;
+        border: 4px solid #ffd6f2;
+    }
+
+    /* Surprise Message */
+    #surpriseBox {
+        display: none;
+        font-size: 22px;
+        color: #86296e;
+        margin-top: 20px;
+        padding: 12px;
+    }
+
+    button {
+        background: #ff7ccf;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        font-size: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 0 8px #ffbde8;
+    }
+
+    button:hover {
+        background: #ff9ddd;
+    }
+
+    /* Fireworks */
+    .firework {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* Music Button */
+    #musicControl {
+        font-size: 18px;
+        background: #ff8ad4;
+        padding: 10px 18px;
+        margin-top: 15px;
+        border-radius: 8px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- YouTube Music Embed (hidden) -->
+<iframe id="ytMusic" width="0" height="0" 
+src="https://www.youtube.com/embed/fl4B-yIc6_A?autoplay=1&loop=1&playlist=fl4B-yIc6_A&controls=0&modestbranding=1" 
+frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+<button id="musicControl" onclick="toggleMusic()">Pause Music ⏸️</button>
+
+<h1>Happy 20th Birthday!</h1>
+<h2>To: <strong>Eangchhiv (Sreysor)</strong> 🎉</h2>
+
+<!-- Photo -->
+<div class="photo">
+    <img src="https://i.postimg.cc/mDqgCmkb/photo-echh.jpg" alt="Sreysor Photo">
+</div>
+
+<div class="cake">🎂</div>
+
+<p style="font-size:22px; color:#6e2a5a;">
+    Wishing you happiness, love, success, and sweet magical moments! 💖✨
+</p>
+
+<button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+<div id="surpriseBox">
+    💗 Dear Sreysor,  
+    <br>Your 20s will be beautiful, full of joy, success, and dreams coming true!  
+    <br>Keep shining and smiling! ✨💐
+</div>
+
+<script>
+
+    /* Surprise Box + Confetti */
+    function showSurprise() {
+        document.getElementById("surpriseBox").style.display = "block";
+        launchConfetti();
+    }
+
+    /* Music Control for YouTube Embed */
+    let musicPlaying = true;
+    function toggleMusic() {
+        const iframe = document.getElementById("ytMusic");
+        const button = document.getElementById("musicControl");
+
+        // Pause / play workaround by replacing src (works for hidden YouTube embed)
+        if (musicPlaying) {
+            iframe.src = "";
+            button.innerHTML = "Play Music 🎵";
+            musicPlaying = false;
+        } else {
+            iframe.src = "https://www.youtube.com/embed/fl4B-yIc6_A?autoplay=1&loop=1&playlist=fl4B-yIc6_A&controls=0&modestbranding=1";
+            button.innerHTML = "Pause Music ⏸️";
+            musicPlaying = true;
+        }
+    }
+
+    /* Floating Hearts */
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.animationDuration = (3 + Math.random()*2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 400);
+
+    /* Confetti Effect */
+    function launchConfetti() {
+        for (let i = 0; i < 40; i++) {
+            let conf = document.createElement("div");
+            conf.classList.add("firework");
+            conf.style.width = conf.style.height = "8px";
+            conf.style.background = ["#ff66b3","#ff99cc","#ffccff","#ff4da6"][Math.floor(Math.random()*4)];
+            conf.style.left = Math.random() * window.innerWidth + "px";
+            conf.style.top = Math.random() * window.innerHeight + "px";
+            conf.style.animation = "explode 1s ease-out forwards";
+
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 1000);
+        }
+    }
+
+</script>
+
+</body>
+</html>
